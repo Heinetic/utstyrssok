@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Utstyrssøk</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
+    form { display: flex; gap: .5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+    input, select, button { padding: .5rem; font-size: 1rem; }
+    input[type="text"] { flex: 1; min-width: 160px; }
+    .post { border: 1px solid #ccc; border-radius: 6px; padding: .75rem 1rem; margin-bottom: .75rem; }
+    .post h3 { margin: 0 0 .25rem; }
+    .kategori { color: #555; font-size: .9rem; }
+    .melding { background: #fff3cd; padding: .75rem 1rem; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h1>Utstyrssøk</h1>
+
+  <form method="get" action="/">
+    <input type="text" name="q" value="{{ sokeord }}" placeholder="Søk etter utstyr, for eksempel mus">
+    <select name="kategori">
+      <option value="Alle" {% if valgt_kategori == "Alle" %}selected{% endif %}>Alle</option>
+      {% for k in kategorier %}
+        <option value="{{ k }}" {% if valgt_kategori == k %}selected{% endif %}>{{ k }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit">Søk</button>
+  </form>
+
+  {% if melding %}
+    <p class="melding">{{ melding }}</p>
+  {% endif %}
+
+  {% if har_sokt and treff %}
+    <p>{{ treff|length }} treff:</p>
+    {% for post in treff %}
+      <div class="post">
+        <h3>{{ post.navn }}</h3>
+        <div class="kategori">{{ post.kategori }}</div>
+        <p>{{ post.beskrivelse }}</p>
+      </div>
+    {% endfor %}
+  {% endif %}
+</body>
+</html>
